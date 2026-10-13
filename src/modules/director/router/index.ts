@@ -10,6 +10,11 @@ export const directorRoutes: RouteRecordRaw[] = [
         name: 'director-dashboard',
         component: () => import('../views/MainView.vue'),
       },
+      {
+        path: 'calendario',
+        name: 'director-calendar',
+        component: () => import('../views/CalendarView.vue'),
+      },
     ],
   },
 ]
