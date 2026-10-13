@@ -13,6 +13,17 @@ const router = createRouter({
       name: 'login',
       component: () => import('../modules/auth/views/LoginView.vue'),
     },
+    {
+      path: '/director',
+      component: () => import('../modules/director/layouts/DirectorLayout.vue'),
+      children: [
+        {
+          path: '',
+          name: 'director-dashboard',
+          component: () => import('../modules/director/views/MainView.vue'),
+        },
+      ],
+    },
   ],
 })
 
