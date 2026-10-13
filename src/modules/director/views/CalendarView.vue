@@ -11,7 +11,7 @@ const nuevoEvento = () => {
     <Calendar />
 
     <!-- Botón flotante de acción (FAB) -->
-    <div class="fixed bottom-20 right-4 z-30">
+    <div class="fixed bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] right-4 z-30">
       <button
         aria-label="Crear nuevo evento en calendario"
         class="flex items-center gap-2 bg-primary hover:bg-primary-container text-on-primary px-4 py-3 rounded-2xl shadow-[0_8px_20px_rgba(0,35,111,0.35)] active:scale-95 transition-all"

@@ -244,7 +244,7 @@ const goToday = () => {
       </div>
     </div>
 
-    <div class="flex flex-col w-full p-space-sm pb-24">
+    <div class="flex flex-col w-full p-space-sm pb-32">
       <!-- 1. VISTA MES -->
       <div v-show="view === 'month'" class="flex flex-col gap-space-sm w-full">
         <div
