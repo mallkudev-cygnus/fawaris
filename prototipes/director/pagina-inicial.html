@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="es" style="width: 390px; height: 837px; overflow: hidden; position: relative;"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-tertiary-fixed-variant": "#003ea8", "on-primary-fixed": "#00164e", "on-tertiary-fixed": "#00174b", "surface-variant": "#d3e4fe", "primary-fixed": "#dce1ff", "on-error-container": "#93000a", "on-background": "#0b1c30", "error-container": "#ffdad6", "outline-variant": "#c5c5d3", "secondary-fixed": "#89f5e7", "on-primary": "#ffffff", "surface-container": "#e5eeff", "background": "#f8f9ff", "tertiary-fixed-dim": "#b4c5ff", "on-surface-variant": "#444651", "surface-container-high": "#dce9ff", "on-secondary-fixed": "#00201d", "surface-container-low": "#eff4ff", "surface-container-lowest": "#ffffff", "on-error": "#ffffff", "surface-dim": "#cbdbf5", "on-surface": "#0b1c30", "surface": "#f8f9ff", "surface-tint": "#4059aa", "tertiary-container": "#00389a", "primary-fixed-dim": "#b6c4ff", "surface-bright": "#f8f9ff", "on-primary-fixed-variant": "#264191", "inverse-on-surface": "#eaf1ff", "primary": "#00236f", "inverse-surface": "#213145", "on-tertiary": "#ffffff", "secondary": "#006a61", "tertiary": "#00246b", "inverse-primary": "#b6c4ff", "on-primary-container": "#90a8ff", "secondary-fixed-dim": "#6bd8cb", "on-tertiary-container": "#8da9ff", "tertiary-fixed": "#dbe1ff", "surface-container-highest": "#d3e4fe", "on-secondary-fixed-variant": "#005049", "primary-container": "#1e3a8a", "on-secondary-container": "#006f66", "on-secondary": "#ffffff", "outline": "#757682", "secondary-container": "#86f2e4", "error": "#ba1a1a" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter-sm": "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-xl": "2rem", "space-md": "1rem", "gutter": "1.5rem", "margin": "2rem", "space-sm": "0.5rem", "margin-sm": "1rem" }, fontFamily: { "body-lg": ["Inter"], "label-sm": ["Inter"], "label-lg": ["Inter"], "body-md": ["Inter"], "headline-xl": ["Inter"], "title-md": ["Inter"], "headline-md": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Inter"], "headline-xl-mobile": ["Inter"], "headline-lg-mobile": ["Inter"], "label-md": ["Inter"], "title-sm": ["Inter"], "title-lg": ["Inter"], "headline-lg": ["Inter"] }, fontSize: { "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "400" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "500" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "headline-xl": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "700" }], "title-md": ["16px", { lineHeight: "24px", letterSpacing: "0.005em", fontWeight: "600" }], "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }], "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "headline-sm": ["20px", { lineHeight: "28px", letterSpacing: "0em", fontWeight: "600" }], "headline-xl-mobile": ["28px", { lineHeight: "34px", letterSpacing: "-0.01em", fontWeight: "700" }], "headline-lg-mobile": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }], "title-sm": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }], "title-lg": ["18px", { lineHeight: "26px", letterSpacing: "0em", fontWeight: "600" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.015em", fontWeight: "600" }] } } } }</script><style>@layer base { html, body { min-height: 100%; margin: 0; padding: 0; background-color: #f8f9ff; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } #drawer-toggle:checked ~ #drawer-panel { transform: translateX(0); } #drawer-toggle:checked ~ #drawer-backdrop { display: block; opacity: 1; pointer-events: auto; }</style></head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen relative"><input class="hidden peer" id="drawer-toggle" type="checkbox"/><div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm transition-opacity opacity-0 pointer-events-none duration-300" id="drawer-backdrop" onclick="document.getElementById('drawer-toggle').checked = false"></div><aside class="fixed top-0 bottom-0 left-0 z-50 w-80 max-w-[85vw] bg-surface-container-lowest flex flex-col shadow-[0_10px_25px_rgba(0,0,0,0.1)] transition-transform duration-300 ease-out -translate-x-full pt-safe pb-safe" id="drawer-panel"><div class="p-space-lg bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Colegio San Ignacio Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WXWlAF99nL4T5H_6Mmx2Q4bZgZxlAOsciDUg8mqRVqiicsdAn9o8_qpnxwX6bONXxoFzYGObIEfDAyEOcB0tSSCdNBZKtr-_batg_YoekXlVNUSrl7FSNMXaCydWACIyBvFwstNPIZNIMELqOcI_ziSRNScsOur2y7GrQGQ4O0ZH66JwbXfPKZolLaw5ZXz2_Nwx3yRXAcHWK5Qw09JK3AwYCWbq63Y5F9rCOcE4rh99eJcueOCQTI"/><span class="text-label-sm font-label-sm uppercase tracking-wider text-secondary font-bold bg-secondary-container/40 px-space-xs py-0.5 rounded">Ciclo 2025</span></div><button class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant/40" onclick="document.getElementById('drawer-toggle').checked = false"><span class="material-symbols-outlined">close</span></button></div><div class="mt-space-xs"><h2 class="text-title-md font-title-md text-on-surface leading-tight">Colegio San Ignacio</h2><p class="text-body-sm font-body-sm text-on-surface-variant">Sede Principal • Campus Central</p></div><div class="flex items-center gap-space-sm mt-space-sm pt-space-sm border-t border-surface-container"><img alt="Profile" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz1e-RS04PC0bevLW9S0L-7qkI5NJGbvzSnsZnyd-WsolW64IFDlaqr4CH2LKzZN-dt4KUVIX4xkU1vQ4ZC_RjLdmwoiWopOeRwT-zMpkbXABxB16Hjv0Xo15jT0NZRUww_k1D9PjlerYONnBn_fKAeodrBFb3x0ROTkr5U0M42DT96Ils02t013VD2XZP9EbGrEGuylBu2HjmrerLBJ2lSoTxJ-8TAwxle--v2CN2c38r1Rkr1w"/><div class="flex flex-col"><span class="text-title-sm font-title-sm text-on-surface">Lic. Rodrigo Morales</span><span class="text-label-sm font-label-sm text-on-surface-variant">Coordinador Académico</span></div></div></div><nav class="flex-1 overflow-y-auto px-space-sm py-space-md space-y-1" data-active-classes="bg-surface-container text-primary font-semibold"><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg min-h-[44px] bg-surface-container text-primary font-semibold" data-path="dashboard-principal" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="">Inicio</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="gestion-alumnos" href="#"><span class="material-symbols-outlined text-[22px]">school</span><span class="">Gestión de alumnos</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="gestion-docentes" href="#"><span class="material-symbols-outlined text-[22px]">badge</span><span class="">Gestión de docentes</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="gestion-conceptos-pago" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="">Gestión de conceptos de pago</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="registro-pagos" href="#"><span class="material-symbols-outlined text-[22px]">payments</span><span class="">Registro de pagos</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="mensajes" href="#"><span class="material-symbols-outlined text-[22px]">mail</span><span class="">Mensajes</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="calendario-escolar" href="#"><span class="material-symbols-outlined text-[22px]">calendar_month</span><span class="">Calendario</span></a><div class="my-space-sm border-t border-surface-container"></div><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="configuracion-institucion" href="#"><span class="material-symbols-outlined text-[22px]">settings</span><span class="">Configuración de Institución</span></a></nav><div class="p-space-md border-t border-surface-container"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-error hover:bg-error-container/20 min-h-[44px]" data-path="login" href="#"><span class="material-symbols-outlined text-[22px]">logout</span><span class="font-medium">Cerrar Sesión</span></a></div></aside><header class="fixed top-0 w-full z-40 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><label class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface cursor-pointer hover:bg-surface-container-low active:bg-surface-container" for="drawer-toggle"><span class="material-symbols-outlined text-[24px]">menu</span></label><img alt="Colegio San Ignacio Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WXWlAF99nL4T5H_6Mmx2Q4bZgZxlAOsciDUg8mqRVqiicsdAn9o8_qpnxwX6bONXxoFzYGObIEfDAyEOcB0tSSCdNBZKtr-_batg_YoekXlVNUSrl7FSNMXaCydWACIyBvFwstNPIZNIMELqOcI_ziSRNScsOur2y7GrQGQ4O0ZH66JwbXfPKZolLaw5ZXz2_Nwx3yRXAcHWK5Qw09JK3AwYCWbq63Y5F9rCOcE4rh99eJcueOCQTI"/><div class="flex flex-col ml-1"><span class="text-title-sm font-title-sm text-primary leading-tight font-bold">Colegio San Ignacio</span><div class="flex items-center gap-1"><span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary"></span><span class="text-label-sm font-label-sm text-on-surface-variant font-medium">Sede Principal</span></div></div></div><div class="flex items-center gap-space-xs relative"><button aria-expanded="false" aria-haspopup="true" aria-label="Notificaciones" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all" id="notifications-toggle-btn" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-error border-2 border-surface-container-lowest transition-transform duration-300 scale-100" id="notification-badge-dot"></span></button><div class="relative flex items-center justify-center"><button aria-expanded="false" aria-haspopup="true" aria-label="Menú de usuario" class="relative flex items-center justify-center p-0.5 rounded-full hover:ring-2 hover:ring-primary/20 focus:outline-none transition-all active:scale-95 cursor-pointer" id="profile-menu-toggle-btn" type="button"><img alt="Foto de perfil de Lic. Mariana Ruiz" class="w-8 h-8 rounded-full object-cover border border-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz1e-RS04PC0bevLW9S0L-7qkI5NJGbvzSnsZnyd-WsolW64IFDlaqr4CH2LKzZN-dt4KUVIX4xkU1vQ4ZC_RjLdmwoiWopOeRwT-zMpkbXABxB16Hjv0Xo15jT0NZRUww_k1D9PjlerYONnBn_fKAeodrBFb3x0ROTkr5U0M42DT96Ils02t013VD2XZP9EbGrEGuylBu2HjmrerLBJ2lSoTxJ-8TAwxle--v2CN2c38r1Rkr1w"/></button><!-- User Profile Dropdown Backdrop --><div class="fixed inset-0 z-40 bg-inverse-surface/20 backdrop-blur-[1px] transition-opacity duration-200 hidden" id="profile-menu-backdrop"></div><!-- User Profile Dropdown Popover Menu --><div aria-label="Menú de cuenta de usuario" class="fixed top-16 right-3 z-50 w-72 max-w-[calc(100vw-1.5rem)] bg-surface-container-lowest rounded-2xl shadow-[0_12px_36px_rgba(11,28,48,0.18)] border border-surface-container flex flex-col overflow-hidden transition-all duration-200 hidden" id="profile-menu-dropdown" role="menu"><!-- User Header / Summary --><div class="p-space-md bg-surface-container-low/70 border-b border-surface-container flex items-start gap-3"><img alt="Foto de perfil" class="w-10 h-10 rounded-full object-cover shrink-0 border border-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz1e-RS04PC0bevLW9S0L-7qkI5NJGbvzSnsZnyd-WsolW64IFDlaqr4CH2LKzZN-dt4KUVIX4xkU1vQ4ZC_RjLdmwoiWopOeRwT-zMpkbXABxB16Hjv0Xo15jT0NZRUww_k1D9PjlerYONnBn_fKAeodrBFb3x0ROTkr5U0M42DT96Ils02t013VD2XZP9EbGrEGuylBu2HjmrerLBJ2lSoTxJ-8TAwxle--v2CN2c38r1Rkr1w"/><div class="flex-1 min-w-0"><h3 class="text-title-sm font-title-sm font-bold text-on-surface truncate">Lic. Mariana Ruiz</h3><p class="text-label-sm font-label-sm text-secondary font-semibold leading-tight mt-0.5 truncate">Directora General • Sede Principal</p><p class="text-body-sm font-body-sm text-on-surface-variant truncate mt-0.5">mariana.ruiz@sanignacio.edu.pe</p></div></div><!-- Menu Navigation Items --><div class="py-1.5 px-space-xs flex flex-col gap-0.5"><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-body-md font-body-md text-on-surface hover:bg-surface-container-low transition-colors group" href="#" role="menuitem"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">account_circle</span><span class="font-medium">Mi Perfil</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-body-md font-body-md text-on-surface hover:bg-surface-container-low transition-colors group" href="#" role="menuitem"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">settings</span><span class="font-medium">Configuración de Cuenta</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-body-md font-body-md text-on-surface hover:bg-surface-container-low transition-colors group" data-path="cambiar-sede" href="#" role="menuitem"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">swap_horiz</span><span class="font-medium">Cambiar de Sede / Institución</span></a><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-body-md font-body-md text-on-surface hover:bg-surface-container-low transition-colors group" href="#" role="menuitem"><span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">help</span><span class="font-medium">Centro de Ayuda y Soporte</span></a></div><!-- Divider --><div class="border-t border-surface-container my-1"></div><!-- Salir Action --><div class="px-space-xs pb-1.5"><a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-body-md font-body-md text-error hover:bg-error-container/20 transition-colors group" data-path="login" href="#" role="menuitem"><span class="material-symbols-outlined text-[20px] text-error">logout</span><span class="font-semibold">Cerrar Sesión</span></a></div></div></div></div></div></header>
+<!-- Notifications Dropdown Popover & Backdrop Overlay -->
+<div class="fixed inset-0 z-40 bg-inverse-surface/20 backdrop-blur-[1px] transition-opacity duration-200 opacity-100 hidden" id="notifications-backdrop"></div>
+<div aria-label="Menú de notificaciones" class="fixed top-16 right-3 left-3 sm:left-auto sm:right-3 sm:w-96 z-50 bg-surface-container-lowest rounded-2xl shadow-[0_12px_36px_rgba(11,28,48,0.18)] border border-surface-container flex flex-col overflow-hidden transition-all duration-200 opacity-100 scale-100 hidden" id="notifications-menu" role="dialog">
+<!-- Popover Header -->
+<div class="px-space-md py-3 bg-surface-container-low/70 border-b border-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="text-title-sm font-title-sm font-bold text-on-surface">Notificaciones</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm font-bold tracking-tight transition-all" id="notifications-count-badge">3 nuevas</span>
+</div>
+<button class="inline-flex items-center gap-1 text-label-sm font-label-sm font-semibold text-primary hover:text-primary-container px-2 py-1 rounded-lg hover:bg-surface-container transition-colors active:scale-95" id="mark-all-read-btn" title="Marcar todas como leídas" type="button">
+<span class="material-symbols-outlined text-[17px]">done_all</span>
+<span class="">Marcar leídas</span>
+</button>
+</div>
+<!-- Notifications List -->
+<div class="max-h-[340px] overflow-y-auto divide-y divide-surface-container/60" id="notifications-list">
+<!-- Item 1 (Unread) -->
+<div class="notification-item p-space-sm hover:bg-surface-container-low/60 transition-colors flex items-start gap-3 cursor-pointer bg-surface-container-lowest" data-read="false">
+<div class="w-9 h-9 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[19px]">campaign</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<h4 class="text-title-sm font-title-sm text-on-surface font-bold truncate">Circular de Dirección</h4>
+<span class="unread-dot w-2 h-2 rounded-full bg-error shrink-0"></span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mt-0.5">Suspensión de clases presenciales el día viernes por jornada pedagógica docente.</p>
+<span class="text-label-sm font-label-sm text-outline mt-1 block">Hace 10 min</span>
+</div>
+</div>
+<!-- Item 2 (Unread) -->
+<div class="notification-item p-space-sm hover:bg-surface-container-low/60 transition-colors flex items-start gap-3 cursor-pointer bg-surface-container-lowest" data-read="false">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[19px]">receipt_long</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<h4 class="text-title-sm font-title-sm text-on-surface font-bold truncate">Comprobante de pago emitido</h4>
+<span class="unread-dot w-2 h-2 rounded-full bg-error shrink-0"></span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mt-0.5">Recibo #4829 correspondiente a pensión Octubre - Alumno: Mateo Gómez (3° Primaria).</p>
+<span class="text-label-sm font-label-sm text-outline mt-1 block">Hace 45 min</span>
+</div>
+</div>
+<!-- Item 3 (Unread) -->
+<div class="notification-item p-space-sm hover:bg-surface-container-low/60 transition-colors flex items-start gap-3 cursor-pointer bg-surface-container-lowest" data-read="false">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[19px]">badge</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<h4 class="text-title-sm font-title-sm text-on-surface font-bold truncate">Solicitud de permiso docente</h4>
+<span class="unread-dot w-2 h-2 rounded-full bg-error shrink-0"></span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mt-0.5">Prof. Alberto Vega solicita suplencia para Matemática en 5to Grado B.</p>
+<span class="text-label-sm font-label-sm text-outline mt-1 block">Hace 2 h</span>
+</div>
+</div>
+<!-- Item 4 (Already Read) -->
+<div class="notification-item p-space-sm hover:bg-surface-container-low/60 transition-colors flex items-start gap-3 cursor-pointer opacity-75" data-read="true">
+<div class="w-9 h-9 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[19px]">event_available</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<h4 class="text-title-sm font-title-sm text-on-surface font-semibold truncate">Calendario de Evaluaciones</h4>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 mt-0.5">Se han publicado las fechas del II Examen Bimestral en el módulo Agenda.</p>
+<span class="text-label-sm font-label-sm text-outline mt-1 block">Ayer, 16:30</span>
+</div>
+</div>
+</div>
+<!-- Popover Footer -->
+<div class="p-2.5 bg-surface-container-lowest border-t border-surface-container text-center">
+<a class="inline-flex items-center justify-center gap-1 text-label-sm font-label-sm font-bold text-primary hover:text-primary-container py-1 px-3 rounded-lg hover:bg-surface-container/60 transition-colors" data-path="mensajes" href="#">
+<span class="">Ver todas las notificaciones</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full">
+<!-- Content Body wrapper -->
+<div class="px-space-md pb-space-lg flex flex-col gap-space-md">
+<!-- Institution Banner Card (M3 Elevated Container) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<!-- Status Pill & Date -->
+<div class="flex flex-col items-end shrink-0 gap-1">
+</div>
+</div>
+<!-- Welcome Greeting & Quick Metrics Bar -->
+<div class="pt-space-sm bg-surface-container-low/70 rounded-lg p-space-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="text-title-sm font-title-sm text-primary font-bold">¡Hola, Lic. Mariana Ruiz!</span>
+<span class="text-title-sm">👋</span>
+</div>
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm font-semibold hover:bg-primary-fixed-dim transition-colors active:scale-95 shadow-sm" id="open-local-drawer-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">menu_open</span>
+<span class="">Menú</span>
+</button>
+</div>
+<!-- Metrics Chips Bar -->
+<div class="grid grid-cols-3 gap-2 text-center pt-1">
+<div class="bg-surface-container-lowest rounded-md p-1.5 shadow-sm flex flex-col items-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant leading-none">Alumnos</span>
+<span class="text-title-sm font-title-sm text-primary font-bold mt-1">480</span>
+<span class="text-label-sm font-label-sm text-secondary font-medium">Activos</span>
+</div>
+<div class="bg-surface-container-lowest rounded-md p-1.5 shadow-sm flex flex-col items-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant leading-none">Avisos</span>
+<span class="text-title-sm font-title-sm text-error font-bold mt-1">3</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-medium">Pendientes</span>
+</div>
+<div class="bg-surface-container-lowest rounded-md p-1.5 shadow-sm flex flex-col items-center">
+<span class="text-label-sm font-label-sm text-on-surface-variant leading-none">Cobranza</span>
+<span class="text-title-sm font-title-sm text-secondary font-bold mt-1">92%</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant font-medium">Octubre</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section Title -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">grid_view</span>
+<h2 class="text-title-md font-title-md text-on-surface font-bold">Módulos de Gestión</h2>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">7 Accesos rápidos</span>
+</div>
+<!-- Central 6 Cards: Elegant Material 3 Grid (2 cols x 3 rows) -->
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Card 1: Gestión de alumnos -->
+<a class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between relative overflow-hidden min-h-[148px]" data-path="gestion-aulas" href="#"><div class="flex items-start justify-between"><div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors"><span class="material-symbols-outlined text-[24px]">meeting_room</span></div><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-sm font-semibold tracking-tight">18 secc.</span></div><div class="mt-space-sm flex flex-col"><h3 class="text-title-sm font-title-sm text-on-surface font-bold group-hover:text-primary transition-colors leading-snug">Aulas y secciones</h3><p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Grados, turnos y aforos</p></div><div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-container group-hover:bg-primary transition-colors"></div></a><a class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between relative overflow-hidden min-h-[148px]" data-path="gestion-alumnos" href="#">
+<div class="flex items-start justify-between">
+<div class="w-11 h-11 rounded-xl bg-primary-fixed flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container text-label-sm font-label-sm font-semibold tracking-tight">480 reg.</span>
+</div>
+<div class="mt-space-sm flex flex-col">
+<h3 class="text-title-sm font-title-sm text-on-surface font-bold group-hover:text-primary transition-colors leading-snug">Gestión de alumnos</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Matrículas y legajos</p>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-primary/20 group-hover:bg-primary transition-colors"></div>
+</a>
+<!-- Card 2: Gestión de docentes -->
+<a class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between relative overflow-hidden min-h-[148px]" data-path="gestion-docentes" href="#">
+<div class="flex items-start justify-between">
+<div class="w-11 h-11 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined text-[24px]">badge</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-label-sm font-semibold tracking-tight">32 activos</span>
+</div>
+<div class="mt-space-sm flex flex-col">
+<h3 class="text-title-sm font-title-sm text-on-surface font-bold group-hover:text-secondary transition-colors leading-snug">Gestión de docentes</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Asignaturas y horarios</p>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-secondary/20 group-hover:bg-secondary transition-colors"></div>
+</a>
+<!-- Card 3: Gestión de conceptos de pago -->
+<a class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between relative overflow-hidden min-h-[148px]" data-path="gestion-conceptos-pago" href="#">
+<div class="flex items-start justify-between">
+<div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center text-primary-container group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-label-sm font-label-sm font-semibold tracking-tight">14 conceptos</span>
+</div>
+<div class="mt-space-sm flex flex-col">
+<h3 class="text-title-sm font-title-sm text-on-surface font-bold group-hover:text-primary transition-colors leading-snug">Conceptos de pago</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Matrícula, pensiones</p>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-surface-tint/20 group-hover:bg-surface-tint transition-colors"></div>
+</a>
+<!-- Card 4: Registro de pagos -->
+<a class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between relative overflow-hidden min-h-[148px]" data-path="registro-pagos" href="#">
+<div class="flex items-start justify-between">
+<div class="w-11 h-11 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors">
+<span class="material-symbols-outlined text-[24px]">point_of_sale</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm font-semibold tracking-tight">8 hoy</span>
+</div>
+<div class="mt-space-sm flex flex-col">
+<h3 class="text-title-sm font-title-sm text-on-surface font-bold group-hover:text-tertiary transition-colors leading-snug">Registro de pagos</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Comprobantes y recibos</p>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-tertiary/20 group-hover:bg-tertiary transition-colors"></div>
+</a>
+<!-- Card 5: Mensajes -->
+<a class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between relative overflow-hidden min-h-[148px]" data-path="mensajes" href="#">
+<div class="flex items-start justify-between">
+<div class="w-11 h-11 rounded-xl bg-surface-variant flex items-center justify-center text-on-surface-variant group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">mark_chat_unread</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm font-semibold tracking-tight">5 sin leer</span>
+</div>
+<div class="mt-space-sm flex flex-col">
+<h3 class="text-title-sm font-title-sm text-on-surface font-bold group-hover:text-primary transition-colors leading-snug">Mensajes</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Comunicados y avisos</p>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-outline-variant/30 group-hover:bg-primary transition-colors"></div>
+</a>
+<!-- Card 6: Calendario -->
+<a class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between relative overflow-hidden min-h-[148px]" data-path="calendario-escolar" href="#">
+<div class="flex items-start justify-between">
+<div class="w-11 h-11 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined text-[24px]">event_available</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-bold text-label-sm font-label-sm tracking-tight">Exámenes</span>
+</div>
+<div class="mt-space-sm flex flex-col">
+<h3 class="text-title-sm font-title-sm text-on-surface font-bold group-hover:text-secondary transition-colors leading-snug">Calendario</h3>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Agenda y eventos escolares</p>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-secondary/30 group-hover:bg-secondary transition-colors"></div>
+</a>
+</div>
+<!-- Bottom Section: Recent Activity Quick Feed -->
+</div>
+<!-- Interactive Embedded Material 3 Navigation Drawer Overlay & Panel -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm transition-opacity opacity-0 pointer-events-none duration-300" id="m3-interactive-drawer-backdrop"></div>
+<aside class="fixed top-0 bottom-0 left-0 z-50 w-80 max-w-[85vw] bg-surface-container-lowest flex flex-col shadow-2xl transition-transform duration-300 ease-out -translate-x-full pt-safe pb-safe" id="m3-interactive-drawer">
+<!-- Header with school branding -->
+<div class="p-space-lg bg-surface-container-low flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<img alt="Colegio San Ignacio Logo" class="h-9 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WXWlAF99nL4T5H_6Mmx2Q4bZgZxlAOsciDUg8mqRVqiicsdAn9o8_qpnxwX6bONXxoFzYGObIEfDAyEOcB0tSSCdNBZKtr-_batg_YoekXlVNUSrl7FSNMXaCydWACIyBvFwstNPIZNIMELqOcI_ziSRNScsOur2y7GrQGQ4O0ZH66JwbXfPKZolLaw5ZXz2_Nwx3yRXAcHWK5Qw09JK3AwYCWbq63Y5F9rCOcE4rh99eJcueOCQTI"/>
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-secondary font-bold bg-secondary-container px-space-xs py-0.5 rounded">Ciclo 2025</span>
+</div>
+<button aria-label="Cerrar menú" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant/40 active:scale-95 transition-all" id="close-local-drawer-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<div class="mt-space-xs">
+<h2 class="text-title-md font-title-md text-on-surface font-bold leading-tight">Colegio San Ignacio</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Sede Principal • Campus Central</p>
+</div>
+<!-- Tenant Switch Option Button -->
+<a class="mt-space-xs flex items-center justify-between px-space-md py-2.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" data-path="cambiar-sede" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">swap_horiz</span>
+<span class="text-label-md font-label-md font-semibold text-primary">Cambiar institución / Sede</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">arrow_forward_ios</span>
+</a>
+</div>
+<!-- Navigation List Items -->
+<nav class="flex-1 overflow-y-auto px-space-sm py-space-md space-y-1">
+<a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-primary font-bold bg-surface-container min-h-[44px]" data-path="dashboard-principal" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="">Inicio</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="gestion-alumnos" href="#">
+<span class="material-symbols-outlined text-[22px]">school</span>
+<span class="">Gestión de alumnos</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="gestion-docentes" href="#">
+<span class="material-symbols-outlined text-[22px]">badge</span>
+<span class="">Gestión de docentes</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="gestion-conceptos-pago" href="#">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<span class="">Gestión de conceptos de pago</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="registro-pagos" href="#">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+<span class="">Registro de pagos</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="mensajes" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[22px]">mail</span>
+<span class="">Mensajes</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-error text-on-error text-label-sm font-label-sm font-bold">5</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="calendario-escolar" href="#">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>
+<span class="">Calendario</span>
+</a>
+<div class="my-space-sm border-t border-surface-container"></div>
+<a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low min-h-[44px]" data-path="configuracion-institucion" href="#">
+<span class="material-symbols-outlined text-[22px]">tune</span>
+<span class="">Configuración del tenant</span>
+</a>
+</nav>
+<!-- Drawer Footer: Logout button -->
+<div class="p-space-md bg-surface-container-lowest">
+<a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-body-md font-body-md text-error hover:bg-error-container/20 min-h-[44px]" data-path="login" href="#">
+<span class="material-symbols-outlined text-[22px]">logout</span>
+<span class="font-semibold">Cerrar sesión</span>
+</a>
+</div>
+</aside>
+<!-- Interactive JavaScript for opening/closing drawer & notifications popover -->
+<script>
+    (function() {
+      // Lateral navigation drawer logic
+      const openBtn = document.getElementById('open-local-drawer-btn');
+      const closeBtn = document.getElementById('close-local-drawer-btn');
+      const drawer = document.getElementById('m3-interactive-drawer');
+      const backdrop = document.getElementById('m3-interactive-drawer-backdrop');
+      const globalDrawerToggle = document.getElementById('drawer-toggle');
+
+      function openDrawer() {
+        if (globalDrawerToggle) {
+          globalDrawerToggle.checked = true;
+          return;
+        }
+        if (drawer && backdrop) {
+          drawer.classList.remove('-translate-x-full');
+          drawer.classList.add('translate-x-0');
+          backdrop.classList.remove('opacity-0', 'pointer-events-none');
+          backdrop.classList.add('opacity-100', 'pointer-events-auto');
+        }
+      }
+
+      function closeDrawer() {
+        if (globalDrawerToggle) {
+          globalDrawerToggle.checked = false;
+        }
+        if (drawer && backdrop) {
+          drawer.classList.remove('translate-x-0');
+          drawer.classList.add('-translate-x-full');
+          backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+          backdrop.classList.add('opacity-0', 'pointer-events-none');
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      // Notifications Popover Interactive logic
+      const notifToggleBtn = document.getElementById('notifications-toggle-btn');
+      const notifMenu = document.getElementById('notifications-menu');
+      const notifBackdrop = document.getElementById('notifications-backdrop');
+      const markAllReadBtn = document.getElementById('mark-all-read-btn');
+      const notifBadgeDot = document.getElementById('notification-badge-dot');
+      const notifCountBadge = document.getElementById('notifications-count-badge');
+
+      function toggleNotifMenu() {
+        const isHidden = notifMenu.classList.contains('hidden');
+        if (isHidden) {
+          openNotifMenu();
+        } else {
+          closeNotifMenu();
+        }
+      }
+
+      function openNotifMenu() {
+        // Close profile menu if open
+        const profileDropdown = document.getElementById('profile-menu-dropdown');
+        const profileBackdrop = document.getElementById('profile-menu-backdrop');
+        const profileBtn = document.getElementById('profile-menu-toggle-btn');
+        if (profileDropdown && !profileDropdown.classList.contains('hidden')) {
+          profileDropdown.classList.add('hidden');
+          if (profileBackdrop) profileBackdrop.classList.add('hidden');
+          if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        notifMenu.classList.remove('hidden', 'opacity-0', 'pointer-events-none', 'scale-95');
+        notifMenu.classList.add('opacity-100', 'scale-100');
+        if (notifBackdrop) {
+          notifBackdrop.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+          notifBackdrop.classList.add('opacity-100');
+        }
+        if (notifToggleBtn) notifToggleBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeNotifMenu() {
+        notifMenu.classList.add('hidden');
+        if (notifBackdrop) notifBackdrop.classList.add('hidden');
+        if (notifToggleBtn) notifToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      window.closeNotifMenu = closeNotifMenu;
+      window.openNotifMenu = openNotifMenu;
+
+      if (notifToggleBtn) {
+        notifToggleBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          toggleNotifMenu();
+        });
+      }
+
+      if (notifBackdrop) {
+        notifBackdrop.addEventListener('click', closeNotifMenu);
+        notifBackdrop.addEventListener('pointerdown', closeNotifMenu);
+      }
+
+      if (markAllReadBtn) {
+        markAllReadBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          // Hide badge on bell icon
+          if (notifBadgeDot) {
+            notifBadgeDot.classList.add('scale-0', 'opacity-0');
+          }
+          // Update count badge in header
+          if (notifCountBadge) {
+            notifCountBadge.textContent = '0 nuevas';
+            notifCountBadge.className = 'px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-label-sm font-label-sm font-medium tracking-tight transition-all';
+          }
+          // Mark all items as read visually
+          const items = document.querySelectorAll('.notification-item');
+          items.forEach(function(item) {
+            item.setAttribute('data-read', 'true');
+            item.classList.add('opacity-75');
+            const dot = item.querySelector('.unread-dot');
+            if (dot) dot.remove();
+          });
+          // Update button appearance
+          markAllReadBtn.innerHTML = '<span class="material-symbols-outlined text-[17px] text-secondary">check_circle</span><span class="text-secondary font-semibold">Leídas</span>';
+          markAllReadBtn.disabled = true;
+          markAllReadBtn.classList.remove('hover:bg-surface-container');
+        });
+      }
+    })();
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-40 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_10px_rgba(0,0,0,0.03)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full transition-colors min-h-[44px] text-primary font-semibold" data-path="dashboard-principal" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="text-label-sm font-label-sm mt-0.5">Inicio</span></a><a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant transition-colors min-h-[44px]" data-path="registro-pagos" href="#"><span class="material-symbols-outlined text-[22px]">payments</span><span class="text-label-sm font-label-sm mt-0.5">Pagos</span></a><a class="flex flex-col items-center justify-center flex-1 h-full transition-colors min-h-[44px] text-primary" data-path="calendario-escolar" href="#"><div class="w-10 h-10 -mt-3 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-md"><span class="material-symbols-outlined text-[22px]">calendar_month</span></div><span class="text-label-sm font-label-sm mt-0.5 font-semibold text-primary">Agenda</span></a><a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant transition-colors min-h-[44px]" data-path="gestion-alumnos" href="#"><span class="material-symbols-outlined text-[22px]">school</span><span class="text-label-sm font-label-sm mt-0.5">Alumnos</span></a><a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant transition-colors min-h-[44px]" data-path="mensajes" href="#"><span class="material-symbols-outlined text-[22px]">chat_bubble</span><span class="text-label-sm font-label-sm mt-0.5">Mensajes</span></a></div></nav>
+<script>
+  (function() {
+    const profileBtn = document.getElementById('profile-menu-toggle-btn');
+    const profileDropdown = document.getElementById('profile-menu-dropdown');
+    const profileBackdrop = document.getElementById('profile-menu-backdrop');
+    const notifBtn = document.getElementById('notifications-toggle-btn');
+    const notifMenu = document.getElementById('notifications-menu');
+    const notifBackdrop = document.getElementById('notifications-backdrop');
+
+    function openProfileMenu() {
+      if (notifMenu && !notifMenu.classList.contains('hidden')) {
+        notifMenu.classList.add('hidden');
+        if (notifBackdrop) notifBackdrop.classList.add('hidden');
+        if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (profileDropdown) {
+        profileDropdown.classList.remove('hidden');
+        if (profileBackdrop) profileBackdrop.classList.remove('hidden');
+        if (profileBtn) profileBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function closeProfileMenu() {
+      if (profileDropdown) {
+        profileDropdown.classList.add('hidden');
+        if (profileBackdrop) profileBackdrop.classList.add('hidden');
+        if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function toggleProfileMenu() {
+      if (!profileDropdown) return;
+      if (profileDropdown.classList.contains('hidden')) {
+        openProfileMenu();
+      } else {
+        closeProfileMenu();
+      }
+    }
+
+    if (profileBtn) {
+      profileBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleProfileMenu();
+      });
+    }
+
+    if (profileBackdrop) {
+      profileBackdrop.addEventListener('click', closeProfileMenu);
+      profileBackdrop.addEventListener('pointerdown', closeProfileMenu);
+    }
+
+    // Global listener on document for clicking / tapping outside menus
+    function handleDocumentClickOutside(e) {
+      const target = e.target;
+
+      // Profile menu outside check
+      if (profileDropdown && !profileDropdown.classList.contains('hidden')) {
+        const isClickInsideProfile = profileDropdown.contains(target) || (profileBtn && profileBtn.contains(target));
+        if (!isClickInsideProfile) {
+          closeProfileMenu();
+        }
+      }
+
+      // Notifications menu outside check
+      if (notifMenu && !notifMenu.classList.contains('hidden')) {
+        const isClickInsideNotif = notifMenu.contains(target) || (notifBtn && notifBtn.contains(target));
+        if (!isClickInsideNotif) {
+          if (typeof window.closeNotifMenu === 'function') {
+            window.closeNotifMenu();
+          } else {
+            notifMenu.classList.add('hidden');
+            if (notifBackdrop) notifBackdrop.classList.add('hidden');
+            if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      }
+    }
+
+    document.addEventListener('pointerdown', handleDocumentClickOutside);
+    document.addEventListener('click', handleDocumentClickOutside);
+
+    // Escape key listener for accessible closing
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeProfileMenu();
+        if (typeof window.closeNotifMenu === 'function') {
+          window.closeNotifMenu();
+        } else if (notifMenu) {
+          notifMenu.classList.add('hidden');
+          if (notifBackdrop) notifBackdrop.classList.add('hidden');
+          if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+  })();
+</script></body></html>

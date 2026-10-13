@@ -7,7 +7,12 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: () => import('../modules/common/layouts/MainLayout.vue'),
-    }
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: () => import('../modules/auth/views/LoginView.vue'),
+    },
   ],
 })
 
