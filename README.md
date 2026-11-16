@@ -1,6 +1,52 @@
 # fawaris
 
-This template should help get you started developing with Vue 3 in Vite.
+Consola web de superadministración de la plataforma EduAgenda.
+
+## Requisitos
+
+- Node.js 22.18+ o 24.12+
+- API `deneb` disponible en `http://localhost:3000/api`
+
+## Configuración
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Variable opcional:
+
+```env
+VITE_API_URL=http://localhost:3000/api
+```
+
+## Acceso de desarrollo
+
+```text
+Correo: superadmin@cygnus.com
+Contraseña: admin123
+```
+
+El backend debe tener ejecutado el seed (`POST /api/seed`).
+
+## Rutas
+
+- `/login` — acceso de superadministrador y recuperación de contraseña.
+- `/dashboard` — métricas globales y alertas de cobro.
+- `/instituciones` — listado, filtros y exportación de tenants.
+- `/instituciones/nueva` — alta de institución y director.
+- `/instituciones/:id` — detalle, facturación, usuarios y módulos.
+- `/cobros` — reporte financiero y registro manual de pagos.
+
+## Scripts
+
+```sh
+pnpm dev          # servidor de desarrollo
+pnpm type-check   # verificación de tipos
+pnpm lint         # oxlint + eslint
+pnpm test:unit    # pruebas Vitest
+pnpm build        # build de producción
+```
 
 ## Recommended IDE Setup
 

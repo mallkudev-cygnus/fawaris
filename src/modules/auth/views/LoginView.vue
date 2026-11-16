@@ -1,412 +1,434 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useAuthStore } from '../stores/auth.store'
+import ModalShell from '@/modules/superadmin/components/ModalShell.vue'
+import { api } from '@/shared/api/client'
 
-type Role = 'staff' | 'parent'
-type AsyncStatus = 'idle' | 'loading' | 'done'
+const auth = useAuthStore()
+const router = useRouter()
+const route = useRoute()
 
-// Datos institucionales (tenant activo)
-const tenantName = 'Colegio San Ignacio'
-const tenantDomain = 'sanignacio.eduagenda.app'
-const supportEmail = 'soporte@sanignacio.edu.pe'
-
-// Selector de institución / subdominio
-const isEditingTenant = ref(false)
-const tenantInput = ref('colegio-sanignacio.eduagenda.app')
-
-// Perfil de acceso y credenciales
-const role = ref<Role>('staff')
-const username = ref('')
-const password = ref('')
-const remember = ref(false)
+const email = ref(import.meta.env.DEV ? 'superadmin@cygnus.com' : '')
+const password = ref(import.meta.env.DEV ? 'admin123' : '')
+const remember = ref(true)
 const showPassword = ref(false)
+const formError = ref<string | null>(null)
 
-const usernamePlaceholder = computed(() =>
-  role.value === 'staff' ? 'docente@sanignacio.edu.pe' : 'tutor.apellidos@gmail.com',
+const recoveryOpen = ref(false)
+const step = ref<1 | 2 | 3>(1)
+const recovery = reactive({
+  email: '',
+  code: '',
+  password: '',
+  confirm: '',
+  loading: false,
+  error: null as string | null,
+})
+const showRecoveryPassword = ref(false)
+const showRecoveryConfirm = ref(false)
+
+const passwordChecks = computed(() => [
+  { label: 'Mínimo 12 caracteres', met: recovery.password.length >= 12 },
+  { label: 'Mayúsculas y minúsculas', met: /[A-Z]/.test(recovery.password) && /[a-z]/.test(recovery.password) },
+  { label: 'Símbolos y números', met: /[^A-Za-z0-9]/.test(recovery.password) && /\d/.test(recovery.password) },
+])
+
+const passwordValid = computed(
+  () => passwordChecks.value.every((check) => check.met) && recovery.password === recovery.confirm,
 )
 
-// Estados de las acciones simuladas
-const biometricStatus = ref<AsyncStatus>('idle')
-const loginStatus = ref<AsyncStatus>('idle')
-
-let biometricTimer: ReturnType<typeof setTimeout> | undefined
-let loginTimer: ReturnType<typeof setTimeout> | undefined
-
-const toggleTenant = () => {
-  isEditingTenant.value = !isEditingTenant.value
-}
-
-const finishTenantEdit = () => {
-  isEditingTenant.value = false
-}
-
-const selectRole = (value: Role) => {
-  role.value = value
-}
-
-const handleBiometric = () => {
-  if (biometricStatus.value !== 'idle') return
-  biometricStatus.value = 'loading'
-  biometricTimer = setTimeout(() => {
-    biometricStatus.value = 'done'
-    biometricTimer = setTimeout(() => {
-      biometricStatus.value = 'idle'
-    }, 1800)
-  }, 1000)
-}
-
-const handleLogin = () => {
-  if (loginStatus.value !== 'idle') return
-  loginStatus.value = 'loading'
-  loginTimer = setTimeout(() => {
-    loginStatus.value = 'done'
-    loginTimer = setTimeout(() => {
-      loginStatus.value = 'idle'
-    }, 1500)
-  }, 1000)
-}
-
-const contactSupport = () => {
-  // TODO: integrar con la mesa de ayuda institucional.
-}
-
-onBeforeUnmount(() => {
-  clearTimeout(biometricTimer)
-  clearTimeout(loginTimer)
+const strength = computed(() => {
+  const met = passwordChecks.value.filter((check) => check.met).length
+  if (!recovery.password) return { label: 'Sin evaluar', width: 0, color: 'bg-surface-container' }
+  if (met === 3) return { label: 'Excelente', width: 100, color: 'bg-secondary' }
+  if (met === 2) return { label: 'Media', width: 66, color: 'bg-[#d97706]' }
+  return { label: 'Débil', width: 33, color: 'bg-error' }
 })
+
+const submit = async () => {
+  formError.value = null
+  if (!email.value.trim() || !password.value) {
+    formError.value = 'Ingresa tu correo y contraseña.'
+    return
+  }
+  try {
+    await auth.login(email.value, password.value, remember.value)
+    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/dashboard'
+    router.replace(redirect)
+  } catch (cause) {
+    formError.value = cause instanceof Error ? cause.message : 'No se pudo iniciar sesión.'
+  }
+}
+
+const openRecovery = () => {
+  recoveryOpen.value = true
+  step.value = 1
+  recovery.email = email.value
+  recovery.code = ''
+  recovery.password = ''
+  recovery.confirm = ''
+  recovery.error = null
+}
+
+const closeRecovery = () => {
+  recoveryOpen.value = false
+  recovery.loading = false
+}
+
+const requestCode = async () => {
+  recovery.error = null
+  if (!recovery.email.trim()) {
+    recovery.error = 'Ingresa tu correo maestro.'
+    return
+  }
+  recovery.loading = true
+  try {
+    await api.post('/auth/forgot-password', { email: recovery.email.trim() })
+    step.value = 2
+  } catch (cause) {
+    recovery.error = cause instanceof Error ? cause.message : 'No se pudo enviar el código.'
+  } finally {
+    recovery.loading = false
+  }
+}
+
+const resetPassword = async () => {
+  recovery.error = null
+  if (recovery.code.trim().length !== 6) {
+    recovery.error = 'El código debe tener 6 dígitos.'
+    return
+  }
+  if (!passwordValid.value) {
+    recovery.error = 'Verifica los requisitos y la confirmación de la contraseña.'
+    return
+  }
+  recovery.loading = true
+  try {
+    await api.post('/auth/reset-password', {
+      email: recovery.email.trim(),
+      code: recovery.code.trim(),
+      newPassword: recovery.password,
+    })
+    step.value = 3
+  } catch (cause) {
+    recovery.error = cause instanceof Error ? cause.message : 'No se pudo actualizar la contraseña.'
+  } finally {
+    recovery.loading = false
+  }
+}
+
+const backToLogin = () => {
+  recoveryOpen.value = false
+  step.value = 1
+  password.value = ''
+}
 </script>
 
 <template>
-  <div class="bg-surface text-on-surface antialiased flex flex-col min-h-screen relative">
-    <main class="flex-1 flex flex-col relative w-full pt-safe pb-safe bg-surface">
-      <div class="flex flex-col w-full">
-        <div class="w-full max-w-md mx-auto px-margin-sm py-space-md flex flex-col gap-space-lg">
-          <!-- Top Branding Section -->
-          <header class="flex flex-col items-center text-center gap-space-xs pt-space-xs">
-            <div
-              class="relative flex items-center justify-center p-space-xs rounded-2xl bg-surface-container-low shadow-sm mb-1"
-            >
-              <img
-                alt="Colegio San Ignacio Logo"
-                class="w-16 h-16 rounded-xl object-contain bg-surface-container-lowest p-1"
-                src="https://lh3.googleusercontent.com/aida/AEtjO1WXWlAF99nL4T5H_6Mmx2Q4bZgZxlAOsciDUg8mqRVqiicsdAn9o8_qpnxwX6bONXxoFzYGObIEfDAyEOcB0tSSCdNBZKtr-_batg_YoekXlVNUSrl7FSNMXaCydWACIyBvFwstNPIZNIMELqOcI_ziSRNScsOur2y7GrQGQ4O0ZH66JwbXfPKZolLaw5ZXz2_Nwx3yRXAcHWK5Qw09JK3AwYCWbq63Y5F9rCOcE4rh99eJcueOCQTI"
-              />
-              <div
-                class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-secondary flex items-center justify-center text-on-secondary shadow-sm"
-              >
-                <span class="material-symbols-outlined text-[12px] leading-none">verified</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 mt-1">
-              <h1 class="font-headline-sm text-headline-sm text-primary tracking-tight">
-                EduAgenda
-              </h1>
-              <span
-                class="bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded-full uppercase tracking-wider"
-                >SaaS</span
-              >
-            </div>
-            <div
-              class="inline-flex items-center gap-1 bg-surface-container px-3 py-1 rounded-full text-on-surface-variant font-label-md text-label-md"
-            >
-              <span class="material-symbols-outlined text-[14px]">domain</span>
-              <span>Portal Institucional</span>
-            </div>
-          </header>
+  <div class="relative flex min-h-screen flex-col overflow-hidden bg-surface text-on-surface">
+    <div class="pointer-events-none absolute inset-0">
+      <div class="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-primary-fixed/40 blur-3xl"></div>
+      <div class="absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-secondary-fixed/30 blur-3xl"></div>
+    </div>
 
-          <!-- Main Login Card -->
-          <section
-            class="bg-surface-container-lowest rounded-2xl shadow-sm p-space-lg flex flex-col gap-space-md"
-          >
-            <!-- Tenant Selector / Identified Institution -->
+    <header class="relative z-10 flex items-center justify-between px-5 py-5 sm:px-10">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[25px]">admin_panel_settings</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline-sm text-headline-sm leading-tight text-primary">EduAgenda</span>
+          <span class="font-label-sm text-label-sm uppercase tracking-[0.14em] text-on-surface-variant">Superadmin OS</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex flex-1 items-center justify-center px-4 pb-10">
+      <section class="w-full max-w-[620px] overflow-hidden rounded-3xl border border-surface-container bg-surface-container-lowest shadow-[0_24px_80px_rgba(11,28,48,0.12)]">
+        <div class="flex items-center justify-between gap-3 bg-surface-container-low px-6 py-3">
+          <div class="flex items-center gap-2 text-primary">
+            <span class="material-symbols-outlined text-[18px]">security</span>
+            <span class="font-label-sm text-label-sm font-bold uppercase tracking-wider">Zona restringida · Nivel 0</span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container/60 px-2.5 py-1 font-label-sm text-[10px] font-bold text-secondary">
+            <span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
+            Acceso exclusivo
+          </span>
+        </div>
+
+        <div class="px-6 py-8 sm:px-12">
+          <div class="flex flex-col items-center text-center">
+            <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-on-primary shadow-md">
+              <span class="material-symbols-outlined text-[34px]">admin_panel_settings</span>
+            </div>
+            <h1 class="mt-5 font-headline-md text-headline-md tracking-tight text-on-surface">
+              Iniciar Sesión en Consola Maestra
+            </h1>
+            <p class="mt-2 max-w-md font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+              Ingresa con tu cuenta de superadministrador de la plataforma EduAgenda.
+            </p>
+          </div>
+
+          <form class="mt-8 flex flex-col gap-4" @submit.prevent="submit">
             <div class="flex flex-col gap-1.5">
-              <label
-                class="font-label-md text-label-md text-on-surface-variant flex items-center justify-between"
-                for="tenant-input"
-              >
-                <span>Código de Institución o Subdominio</span>
-                <button
-                  class="text-primary font-label-sm text-label-sm hover:underline flex items-center gap-0.5"
-                  type="button"
-                  @click="toggleTenant"
-                >
-                  <span class="material-symbols-outlined text-[13px]">{{
-                    isEditingTenant ? 'check' : 'swap_horiz'
-                  }}</span>
-                  {{ isEditingTenant ? 'Listo' : 'Cambiar' }}
-                </button>
+              <label class="font-label-md text-label-md font-medium text-on-surface" for="admin-email">
+                Correo Electrónico Maestro
               </label>
-
-              <!-- Active Verified Tenant Badge / Selector -->
-              <div
-                v-show="!isEditingTenant"
-                class="bg-surface-container-low rounded-xl p-2.5 flex items-center justify-between transition-all duration-200"
-              >
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div
-                    class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0"
-                  >
-                    <span class="material-symbols-outlined text-[18px]">school</span>
-                  </div>
-                  <div class="flex flex-col min-w-0 text-left">
-                    <span class="font-title-sm text-title-sm text-on-surface truncate">{{
-                      tenantName
-                    }}</span>
-                    <span class="font-body-sm text-body-sm text-on-surface-variant truncate">{{
-                      tenantDomain
-                    }}</span>
-                  </div>
-                </div>
-                <span
-                  class="material-symbols-outlined text-secondary text-[20px] flex-shrink-0"
-                  style="font-variation-settings: 'FILL' 1"
-                  >check_circle</span
-                >
-              </div>
-
-              <!-- Input view when user wants to re-type domain -->
-              <div v-show="isEditingTenant" class="relative">
-                <div
-                  class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-outline"
-                >
-                  <span class="material-symbols-outlined text-[18px]">link</span>
-                </div>
+              <div class="relative">
+                <span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-outline">
+                  admin_panel_settings
+                </span>
                 <input
-                  id="tenant-input"
-                  v-model="tenantInput"
-                  class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md pl-9 pr-3 py-2.5 rounded-xl outline-none transition-all inset-shadow-2xs"
-                  placeholder="subdominio.eduagenda.app"
-                  type="text"
-                  @keyup.enter="finishTenantEdit"
+                  id="admin-email"
+                  v-model="email"
+                  autocomplete="username"
+                  class="h-11 w-full rounded-lg border border-transparent bg-surface-container-low pl-11 pr-4 font-body-md text-body-md outline-none transition-all placeholder:text-outline focus:border-primary/30 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/15"
+                  placeholder="superadmin@institución.com"
+                  type="email"
                 />
               </div>
             </div>
 
-            <!-- Segmented Role Picker -->
             <div class="flex flex-col gap-1.5">
-              <span class="font-label-md text-label-md text-on-surface-variant"
-                >Perfil de Acceso</span
-              >
-              <div class="bg-surface-container p-1 rounded-xl flex relative select-none">
-                <button
-                  class="flex-1 py-2 px-2.5 rounded-lg font-label-md text-label-md transition-all duration-200 flex items-center justify-center gap-1.5"
-                  :class="
-                    role === 'staff'
-                      ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold'
-                      : 'text-on-surface-variant hover:text-on-surface'
-                  "
-                  role="tab"
-                  type="button"
-                  :aria-selected="role === 'staff'"
-                  @click="selectRole('staff')"
-                >
-                  <span class="material-symbols-outlined text-[16px]">badge</span>
-                  <span class="truncate">Administrativo / Docente</span>
-                </button>
-                <button
-                  class="flex-1 py-2 px-2.5 rounded-lg font-label-md text-label-md transition-all duration-200 flex items-center justify-center gap-1.5"
-                  :class="
-                    role === 'parent'
-                      ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold'
-                      : 'text-on-surface-variant hover:text-on-surface'
-                  "
-                  role="tab"
-                  type="button"
-                  :aria-selected="role === 'parent'"
-                  @click="selectRole('parent')"
-                >
-                  <span class="material-symbols-outlined text-[16px]">family_restroom</span>
-                  <span class="truncate">Padre / Tutor</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Form Inputs -->
-            <form class="flex flex-col gap-space-md" @submit.prevent="handleLogin">
-              <!-- User/Email input -->
-              <div class="flex flex-col gap-1">
-                <label class="font-label-md text-label-md text-on-surface" for="username"
-                  >Correo Institucional o Usuario</label
-                >
-                <div class="relative flex items-center">
-                  <span
-                    class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none"
-                    >alternate_email</span
-                  >
-                  <input
-                    id="username"
-                    v-model="username"
-                    name="username"
-                    :placeholder="usernamePlaceholder"
-                    required
-                    class="w-full pl-11 pr-3.5 py-3 rounded-2xl bg-surface-container-lowest text-on-surface font-body-md text-body-md outline-none shadow-sm focus:bg-surface-container-low transition-colors"
-                    type="text"
-                  />
-                </div>
-              </div>
-
-              <!-- Password input -->
-              <div class="flex flex-col gap-1">
-                <label class="font-label-md text-label-md text-on-surface" for="password"
-                  >Contraseña</label
-                >
-                <div class="relative flex items-center">
-                  <span
-                    class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none"
-                    >lock</span
-                  >
-                  <input
-                    id="password"
-                    v-model="password"
-                    name="password"
-                    placeholder="••••••••••••"
-                    required
-                    class="w-full pl-11 pr-11 py-3 rounded-2xl bg-surface-container-lowest text-on-surface font-body-md text-body-md outline-none shadow-sm focus:bg-surface-container-low transition-colors"
-                    :type="showPassword ? 'text' : 'password'"
-                  />
-                  <button
-                    class="absolute right-3 p-1.5 rounded-full text-outline hover:text-on-surface transition-colors flex items-center justify-center"
-                    :aria-label="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
-                    type="button"
-                    @click="showPassword = !showPassword"
-                  >
-                    <span class="material-symbols-outlined text-[20px]">{{
-                      showPassword ? 'visibility_off' : 'visibility'
-                    }}</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Auxiliary controls: Remember me & Forgot Password -->
-              <div class="flex items-center justify-between pt-0.5">
-                <label class="flex items-center gap-2 cursor-pointer select-none">
-                  <input
-                    id="remember"
-                    v-model="remember"
-                    name="remember"
-                    class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer accent-primary"
-                    type="checkbox"
-                  />
-                  <span class="font-label-md text-label-md text-on-surface-variant"
-                    >Recordarme</span
-                  >
+              <div class="flex items-center justify-between">
+                <label class="font-label-md text-label-md font-medium text-on-surface" for="admin-password">
+                  Contraseña Maestra
                 </label>
-                <a
-                  class="font-label-md text-label-md text-primary font-semibold hover:underline"
-                  href="#recuperar-clave"
+                <button
+                  class="font-label-sm text-label-sm font-semibold text-primary hover:underline"
+                  type="button"
+                  @click="openRecovery"
                 >
                   ¿Olvidaste tu contraseña?
-                </a>
+                </button>
               </div>
-
-              <!-- Submit Button -->
-              <button
-                class="w-full py-3.5 px-4 mt-1 bg-primary text-on-primary rounded-2xl font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-md hover:bg-primary-container active:scale-[0.99] transition-all"
-                type="submit"
-                :disabled="loginStatus !== 'idle'"
-              >
-                <span v-if="loginStatus === 'idle'">Iniciar Sesión</span>
-                <span v-else-if="loginStatus === 'loading'">Iniciando...</span>
-                <span v-else>Bienvenido</span>
-                <span
-                  class="material-symbols-outlined text-[18px]"
-                  :class="{ 'animate-spin': loginStatus === 'loading' }"
-                >
-                  {{
-                    loginStatus === 'idle'
-                      ? 'arrow_forward'
-                      : loginStatus === 'loading'
-                        ? 'progress_activity'
-                        : 'check'
-                  }}
+              <div class="relative">
+                <span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-outline">
+                  key
                 </span>
-              </button>
-            </form>
-
-            <!-- Biometric Option Divider & Button -->
-            <div class="flex flex-col gap-space-sm pt-1">
-              <div class="flex items-center gap-3">
-                <div class="flex-1 h-px bg-surface-container-high"></div>
-                <span class="font-label-sm text-label-sm text-outline uppercase tracking-wider"
-                  >o acceso rápido</span
+                <input
+                  id="admin-password"
+                  v-model="password"
+                  autocomplete="current-password"
+                  class="h-11 w-full rounded-lg border border-transparent bg-surface-container-low pl-11 pr-12 font-body-md text-body-md outline-none transition-all placeholder:text-outline focus:border-primary/30 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/15"
+                  :type="showPassword ? 'text' : 'password'"
+                  placeholder="••••••••••••"
+                />
+                <button
+                  class="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded text-outline hover:text-on-surface"
+                  type="button"
+                  :aria-label="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                  @click="showPassword = !showPassword"
                 >
-                <div class="flex-1 h-px bg-surface-container-high"></div>
-              </div>
-              <button
-                class="w-full py-3 px-4 rounded-2xl bg-surface-container-low text-primary hover:bg-surface-container font-label-md text-label-md font-semibold flex items-center justify-center gap-2.5 transition-all active:scale-[0.99]"
-                type="button"
-                :disabled="biometricStatus !== 'idle'"
-                @click="handleBiometric"
-              >
-                <span
-                  class="material-symbols-outlined text-[22px]"
-                  :class="{
-                    'text-secondary': biometricStatus !== 'loading',
-                    'animate-spin': biometricStatus === 'loading',
-                  }"
-                >
-                  {{
-                    biometricStatus === 'idle'
-                      ? 'fingerprint'
-                      : biometricStatus === 'loading'
-                        ? 'sync'
-                        : 'check_circle'
-                  }}
-                </span>
-                <span v-if="biometricStatus === 'idle'">Acceder con Huella / Face ID</span>
-                <span v-else-if="biometricStatus === 'loading'"
-                  >Autenticando datos biométricos...</span
-                >
-                <span v-else>Acceso concedido</span>
-              </button>
-            </div>
-          </section>
-
-          <!-- Contextual Assistance Card (School Support Micro-Widget) -->
-          <div
-            class="bg-surface-container-low rounded-2xl p-space-md flex items-center justify-between gap-3 shadow-xs"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <div
-                class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0"
-              >
-                <span class="material-symbols-outlined text-[18px]">support_agent</span>
-              </div>
-              <div class="flex flex-col min-w-0">
-                <span class="font-title-sm text-title-sm text-on-surface truncate"
-                  >Mesa de Ayuda del Colegio</span
-                >
-                <span class="font-body-sm text-body-sm text-on-surface-variant truncate">{{
-                  supportEmail
-                }}</span>
+                  <span class="material-symbols-outlined text-[19px]">
+                    {{ showPassword ? 'visibility_off' : 'visibility' }}
+                  </span>
+                </button>
               </div>
             </div>
-            <button
-              class="text-primary font-label-md text-label-md font-semibold hover:underline flex-shrink-0 px-2 py-1 rounded-lg bg-surface-container-lowest shadow-xs"
-              type="button"
-              @click="contactSupport"
+
+            <label class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant">
+              <input v-model="remember" class="h-4 w-4 rounded accent-primary" type="checkbox" />
+              Mantener sesión en este equipo
+            </label>
+
+            <div
+              v-if="formError || auth.error"
+              class="flex items-start gap-2 rounded-lg bg-error-container/60 px-3 py-2.5 text-on-error-container"
             >
-              Contactar
+              <span class="material-symbols-outlined text-[18px]">error</span>
+              <p class="font-body-sm text-body-sm">{{ formError || auth.error }}</p>
+            </div>
+
+            <button
+              class="flex h-12 items-center justify-center gap-2 rounded-lg bg-primary font-label-lg text-label-lg font-semibold text-on-primary shadow-md transition-all hover:bg-primary-container active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
+              type="submit"
+              :disabled="auth.loading"
+            >
+              <span v-if="auth.loading" class="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
+              <span v-else class="material-symbols-outlined text-[20px]">login</span>
+              <span>{{ auth.loading ? 'Validando credenciales...' : 'Acceder a Consola Superadmin' }}</span>
+              <span v-if="!auth.loading" class="material-symbols-outlined text-[19px]">arrow_forward</span>
+            </button>
+          </form>
+
+          <div class="mt-6 border-t border-surface-container pt-4 text-center">
+            <p class="font-label-sm text-label-sm text-on-surface-variant">
+              Consola de administración de plataforma · Acceso exclusivo para superadministradores
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 flex flex-col items-center justify-between gap-2 px-5 pb-5 font-label-sm text-label-sm text-on-surface-variant sm:flex-row sm:px-10">
+      <span>© {{ new Date().getFullYear() }} EduAgenda. Consola de superadministración.</span>
+      <span>Fawaris · Plataforma multi-institución</span>
+    </footer>
+
+    <ModalShell
+      :open="recoveryOpen"
+      title="Recuperación de Contraseña Maestra"
+      description="Restablece el acceso a tu cuenta de superadministrador."
+      width="md"
+      @close="closeRecovery"
+    >
+      <div class="mb-5 flex items-center gap-2">
+        <template v-for="item in 3" :key="item">
+          <div class="flex flex-1 items-center gap-2">
+            <span
+              class="flex h-6 w-6 items-center justify-center rounded-full font-label-sm text-[10px] font-bold"
+              :class="
+                step > item
+                  ? 'bg-secondary text-on-secondary'
+                  : step === item
+                    ? 'bg-primary text-on-primary'
+                    : 'bg-surface-container text-on-surface-variant'
+              "
+            >
+              <span v-if="step > item" class="material-symbols-outlined text-[14px]">check</span>
+              <span v-else>{{ item }}</span>
+            </span>
+            <span class="font-label-sm text-[10px] font-semibold" :class="step >= item ? 'text-on-surface' : 'text-on-surface-variant'">
+              {{ ['Solicitud', 'Verificación', 'Confirmación'][item - 1] }}
+            </span>
+          </div>
+          <span v-if="item < 3" class="h-px flex-1 bg-surface-container"></span>
+        </template>
+      </div>
+
+      <form v-if="step === 1" class="flex flex-col gap-4" @submit.prevent="requestCode">
+        <p class="font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+          Ingresa tu correo maestro autorizado. Enviaremos un código de verificación de 6 dígitos.
+        </p>
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md font-medium" for="recovery-email">Correo Electrónico Maestro</label>
+          <div class="relative">
+            <span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-outline">mail</span>
+            <input
+              id="recovery-email"
+              v-model="recovery.email"
+              class="h-11 w-full rounded-lg border border-transparent bg-surface-container-low pl-11 pr-4 font-body-md text-body-md outline-none focus:border-primary/30 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/15"
+              type="email"
+              required
+            />
+          </div>
+        </div>
+        <p class="rounded-lg bg-surface-container-low px-3 py-2.5 font-body-sm text-body-sm text-on-surface-variant">
+          El código expira en 15 minutos. Si el correo no está registrado, no se enviará ningún mensaje.
+        </p>
+        <p v-if="recovery.error" class="font-body-sm text-body-sm text-error">{{ recovery.error }}</p>
+        <div class="flex justify-end gap-2">
+          <button class="rounded-lg px-3 py-2 font-label-md text-label-md font-semibold text-on-surface-variant hover:bg-surface-container" type="button" @click="closeRecovery">
+            Cancelar
+          </button>
+          <button class="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-label-md text-label-md font-semibold text-on-primary disabled:opacity-60" type="submit" :disabled="recovery.loading">
+            <span class="material-symbols-outlined text-[18px]">send</span>
+            {{ recovery.loading ? 'Enviando...' : 'Enviar Código' }}
+          </button>
+        </div>
+      </form>
+
+      <form v-else-if="step === 2" class="flex flex-col gap-4" @submit.prevent="resetPassword">
+        <div class="rounded-lg bg-surface-container-low px-3 py-2.5">
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Código enviado a:</p>
+          <div class="mt-0.5 flex items-center justify-between gap-2">
+            <span class="truncate font-label-md text-label-md font-bold">{{ recovery.email }}</span>
+            <button class="font-label-sm text-label-sm font-semibold text-primary hover:underline" type="button" @click="step = 1">
+              Modificar
             </button>
           </div>
-
-          <!-- Security Footnote & SaaS Architecture Meta -->
-          <footer
-            class="flex flex-col items-center justify-center text-center gap-1.5 pb-space-lg text-on-surface-variant"
-          >
-            <div class="flex items-center gap-1.5 font-label-sm text-label-sm">
-              <span class="material-symbols-outlined text-[14px] text-secondary">encrypted</span>
-              <span>Plataforma SaaS Multitenant Segura</span>
-              <span>•</span>
-              <span>v2.4</span>
-            </div>
-            <div class="flex items-center gap-3 font-label-sm text-label-sm">
-              <a class="hover:underline text-primary" href="#ayuda">Ayuda y Soporte</a>
-              <span>•</span>
-              <a class="hover:underline" href="#privacidad">Privacidad Institucional</a>
-            </div>
-          </footer>
         </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md font-medium" for="recovery-code">Código de verificación de 6 dígitos</label>
+          <input
+            id="recovery-code"
+            v-model="recovery.code"
+            class="h-11 rounded-lg border border-transparent bg-surface-container-low px-4 font-mono text-title-md tracking-[0.35em] outline-none focus:border-primary/30 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/15"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="000000"
+            type="text"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md font-medium" for="recovery-password">Nueva Contraseña Maestra</label>
+          <div class="relative">
+            <span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-outline">lock</span>
+            <input
+              id="recovery-password"
+              v-model="recovery.password"
+              class="h-11 w-full rounded-lg border border-transparent bg-surface-container-low pl-11 pr-12 font-body-md text-body-md outline-none focus:border-primary/30 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/15"
+              :type="showRecoveryPassword ? 'text' : 'password'"
+            />
+            <button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline" type="button" @click="showRecoveryPassword = !showRecoveryPassword">
+              <span class="material-symbols-outlined text-[19px]">{{ showRecoveryPassword ? 'visibility_off' : 'visibility' }}</span>
+            </button>
+          </div>
+          <div class="mt-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-[10px] font-semibold text-on-surface-variant">Fortaleza: {{ strength.label }}</span>
+            </div>
+            <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-surface-container">
+              <div class="h-full rounded-full transition-all" :class="strength.color" :style="{ width: `${strength.width}%` }"></div>
+            </div>
+          </div>
+          <div class="mt-1 flex flex-col gap-1">
+            <div v-for="check in passwordChecks" :key="check.label" class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[14px]" :class="check.met ? 'text-secondary' : 'text-outline'">
+                {{ check.met ? 'check_circle' : 'radio_button_unchecked' }}
+              </span>
+              <span class="font-label-sm text-[10px]" :class="check.met ? 'text-secondary' : 'text-on-surface-variant'">{{ check.label }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md font-medium" for="recovery-confirm">Confirmar Nueva Contraseña</label>
+          <div class="relative">
+            <span class="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] text-outline">lock_reset</span>
+            <input
+              id="recovery-confirm"
+              v-model="recovery.confirm"
+              class="h-11 w-full rounded-lg border border-transparent bg-surface-container-low pl-11 pr-12 font-body-md text-body-md outline-none focus:border-primary/30 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/15"
+              :type="showRecoveryConfirm ? 'text' : 'password'"
+            />
+            <button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline" type="button" @click="showRecoveryConfirm = !showRecoveryConfirm">
+              <span class="material-symbols-outlined text-[19px]">{{ showRecoveryConfirm ? 'visibility_off' : 'visibility' }}</span>
+            </button>
+          </div>
+        </div>
+
+        <p v-if="recovery.error" class="font-body-sm text-body-sm text-error">{{ recovery.error }}</p>
+        <div class="flex justify-end gap-2">
+          <button class="rounded-lg px-3 py-2 font-label-md text-label-md font-semibold text-on-surface-variant hover:bg-surface-container" type="button" @click="step = 1">
+            Atrás
+          </button>
+          <button class="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-label-md text-label-md font-semibold text-on-primary disabled:opacity-60" type="submit" :disabled="recovery.loading">
+            <span class="material-symbols-outlined text-[18px]">lock_reset</span>
+            {{ recovery.loading ? 'Actualizando...' : 'Restablecer Contraseña' }}
+          </button>
+        </div>
+      </form>
+
+      <div v-else class="flex flex-col items-center gap-4 py-3 text-center">
+        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container">
+          <span class="material-symbols-outlined text-[30px]">check_circle</span>
+        </span>
+        <div>
+          <h3 class="font-title-lg text-title-lg font-bold">Contraseña Maestra Actualizada</h3>
+          <p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">
+            Ya puedes iniciar sesión con tu nueva contraseña.
+          </p>
+        </div>
+        <button class="flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-label-md text-label-md font-semibold text-on-primary" type="button" @click="backToLogin">
+          <span class="material-symbols-outlined text-[18px]">login</span>
+          Regresar e Iniciar Sesión
+        </button>
       </div>
-    </main>
+    </ModalShell>
   </div>
 </template>
