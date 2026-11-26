@@ -1,4 +1,5 @@
 import { api, queryString } from '@/shared/api/client'
+import { optimizeLogo, optimizeVoucher } from '@/shared/utils/imageOptimizer'
 import type {
   CreateTenantPayload,
   CreateTenantResponse,
@@ -77,14 +78,16 @@ export const superadminService = {
     api.post<TenantInvoice>(`/superadmin/invoices/${id}/pay`, payload),
 
   uploadVoucher: async (file: File) => {
+    const optimized = await optimizeVoucher(file)
     const form = new FormData()
-    form.append('file', file)
+    form.append('file', optimized)
     return api.upload<{ url: string }>('/superadmin/vouchers', form)
   },
 
   uploadLogo: async (file: File) => {
+    const optimized = await optimizeLogo(file)
     const form = new FormData()
-    form.append('file', file)
+    form.append('file', optimized)
     return api.upload<{ url: string }>('/school/logo', form)
   },
 }
